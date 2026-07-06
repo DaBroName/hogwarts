@@ -37,7 +37,7 @@ public class StudentController {
     // POST
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Long createStudent(@RequestBody Student student) {
+    public Student createStudent(@RequestBody Student student) {
         return studentService.createStudent(student);
     }
 
