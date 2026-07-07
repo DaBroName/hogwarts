@@ -3,6 +3,7 @@ package ru.hogwarts.school.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.hogwarts.school.model.Faculty;
+import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
 
 import java.util.Collection;
@@ -24,10 +25,21 @@ public class FacultyController {
         return facultyService.findFaculty(id);
     }
 
+    @GetMapping("{id}/students")
+    @ResponseStatus(HttpStatus.OK)
+    public Collection<Student> getStudentsByFaculty(@PathVariable Long id) {
+        return facultyService.getStudentsByFacultyId(id);
+    }
+
     // GET
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Collection<Faculty> getAllFaculties(@RequestParam(required = false) String color) {
+    public Collection<Faculty> getAllFaculties(@RequestParam(required = false) String color,
+                                               @RequestParam(required = false) String search) {
+        if (search != null && !search.isBlank()) {
+            return facultyService.findByNameOrColor(search);
+        }
+
         if (color != null && !color.isBlank()) {
             return facultyService.findByColor(color);
         }
@@ -37,7 +49,8 @@ public class FacultyController {
     // POST
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Long createFaculty(@RequestBody Faculty faculty) {
+    public Faculty createFaculty(@RequestBody Faculty faculty) {
+
         return facultyService.createFaculty(faculty);
     }
 
